@@ -17,7 +17,7 @@ This project has many moving parts, so I'll outline them here. That will also ma
     - previous: *minimized* text of the webpage, as it appeared 24 hours ago. 
     - current: *minimized* text of the webpage, as it appears now.   
   - outputs:
-    - 
+    - a comparison string documenting the differences
   - description:
     - compares the old webpage to the current one and identifies differences. 
 To do this we can use the re python module if we decide to use python for this. Otherwise we can use command line `diff` that should be able to be called from nodeJS. `diff` compares two files and reports out the changes. However, the output is a little ugly and gets triggered for even really small changes (such as adding in an extra space).   
