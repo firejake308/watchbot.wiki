@@ -2,21 +2,22 @@ This project has many moving parts, so I'll outline them here. That will also ma
 
 - `fetch_current_webpage()`
   - inputs:
-    - TBD, but I think making `url` a parameter would help us recycle the same bot if we need it again in the future
+    - `url`
+    - specific javascript access string (Pass in the classname/ids of the div that we are interested in retrieving. I guess we might be able to do this via the url?) 
   - outputs:
-    - TBD, but I think it should just return the text of the webpage as a string
+    - text of the webpage as a string 
   - description:
     - uses `requests` to fetch the updated version of the webpage to be monitored
 - `fetch_last_webpage()`
   - output: returns the text of the previous webpage as a string
   - description:
-    - fetches the stored webpage from Firebase or AWS cloud storage
+    - fetches the stored webpage from db provider (Firebase, AWS Cloud, or Mongo or SQL depending on what we decide. I think there are pros and cons for each provider) 
 - `compare_webpages(previous, current)`
   - inputs:
-    - previous: text of the webpage, as it appeared 24 hours ago
-    - current: text of the webpage, as it appears now
+    - previous: *minimized* text of the webpage, as it appeared 24 hours ago. 
+    - current: *minimized* text of the webpage, as it appears now.   
   - outputs:
-    - a list of the differences? or maybe only the new text?
+    - 
   - description:
     - compares the old webpage to the current one and identifies differences. 
 To do this we can use the re python module if we decide to use python for this. Otherwise we can use command line `diff` that should be able to be called from nodeJS. `diff` compares two files and reports out the changes. However, the output is a little ugly and gets triggered for even really small changes (such as adding in an extra space).   
